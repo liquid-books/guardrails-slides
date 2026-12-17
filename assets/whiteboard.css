@@ -1,0 +1,304 @@
+/* Whiteboard deck: every slide is one full-bleed image of a whiteboard. */
+
+:root {
+  --backdrop: #e9eaea;   /* close to the board's aluminium frame, so letterboxing disappears */
+  --ink: #1f2328;
+  --ink-soft: #3b4148;
+  --ink-muted: #6b7178;
+  --blue: #1d3fb8;
+  --panel: #f7f7f5;
+  --rule: #d5d7d9;
+  --cue-bg: #fff7e0;
+  --cue-rule: #e2b93b;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body {
+  margin: 0;
+  background: var(--backdrop);
+}
+
+.reveal-viewport {
+  background: var(--backdrop);
+}
+
+.reveal .slides section.wb {
+  width: 1280px;
+  height: 720px;
+  padding: 0;
+  margin: 0;
+  top: 0;
+  left: 0;
+}
+
+.reveal .slides section.wb > img.board {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  background: var(--backdrop);
+}
+
+/* The copyright line sits on the board, bottom right, inside the frame.
+   It is part of the slide, so it scales with it and prints with it. */
+.reveal .slides section.wb > .wb-copy {
+  position: absolute;
+  right: 64px;
+  bottom: 34px;
+  margin: 0;
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.reveal .progress {
+  height: 3px;
+  color: var(--blue);
+  background: transparent;
+}
+
+.reveal .controls {
+  color: var(--ink-muted);
+}
+
+/* ---------- lecture notes on screen (?notes=1 or the Notes button) ---------- */
+
+.reveal .speaker-notes {
+  box-sizing: border-box;
+  padding: 24px 26px 32px;
+  background: var(--panel);
+  color: var(--ink-soft);
+  border: 0;
+  border-left: 1px solid var(--rule);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  scrollbar-width: thin;
+}
+
+.reveal .speaker-notes::before {
+  content: "Lecture notes";
+  opacity: 1;
+  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.reveal .speaker-notes p {
+  margin: 0 0 0.9em;
+}
+
+.reveal .speaker-notes strong,
+.reveal .speaker-notes-pdf strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.reveal .speaker-notes code,
+.reveal .speaker-notes-pdf code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+}
+
+.reveal .speaker-notes .notes-head,
+.reveal .speaker-notes-pdf .notes-head {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.reveal .speaker-notes .cue,
+.reveal .speaker-notes-pdf .cue {
+  margin: 1.2em 0 1em;
+  padding: 10px 14px 4px;
+  background: var(--cue-bg);
+  border-left: 4px solid var(--cue-rule);
+  border-radius: 4px;
+  color: var(--ink-soft);
+  font-size: 0.94em;
+}
+
+.reveal .speaker-notes .cue-label,
+.reveal .speaker-notes-pdf .cue-label {
+  margin: 0 0 0.4em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a6400;
+}
+
+.reveal .speaker-notes .notes-sources,
+.reveal .speaker-notes-pdf .notes-sources {
+  font-size: 0.88em;
+  color: var(--ink-muted);
+}
+
+.reveal .speaker-notes a,
+.reveal .speaker-notes-pdf a {
+  color: var(--blue);
+}
+
+/* A phone held upright: the slide keeps the full width at the top and the
+   notes fill the rest of the screen. */
+@media (max-width: 1024px) and (orientation: portrait) {
+  .reveal.show-notes {
+    max-width: none;
+    max-height: calc(100vw * 0.5625);
+  }
+
+  .reveal.show-notes .speaker-notes {
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 100vw * 0.5625);
+    height: calc(100dvh - 100vw * 0.5625);
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    font-size: 15px;
+    padding: 18px 16px 28px;
+  }
+}
+
+/* The Notes button and the link to the full lecture notes, top right. */
+.reveal > .notes-toggle,
+.reveal > .notes-page {
+  position: absolute;
+  z-index: 31;
+  top: 10px;
+  padding: 5px 12px 6px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-muted);
+  font-family: var(--font);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+
+.reveal > .notes-toggle {
+  right: 10px;
+}
+
+.reveal > .notes-page {
+  right: 78px;
+}
+
+.reveal > .notes-toggle[hidden] {
+  display: none;
+}
+
+.reveal:hover > .notes-toggle,
+.reveal:hover > .notes-page,
+.reveal > .notes-toggle:focus-visible,
+.reveal > .notes-page:focus-visible,
+.reveal > .notes-toggle[aria-pressed="true"] {
+  opacity: 1;
+}
+
+.reveal > .notes-toggle:hover,
+.reveal > .notes-page:hover,
+.reveal > .notes-toggle:focus-visible,
+.reveal > .notes-page:focus-visible {
+  color: var(--ink);
+  border-color: var(--blue);
+  outline: none;
+}
+
+.reveal > .notes-toggle[aria-pressed="true"] {
+  color: var(--blue);
+  border-color: var(--blue);
+  background: #fff;
+}
+
+@media (hover: none) {
+  .reveal > .notes-toggle,
+  .reveal > .notes-page {
+    opacity: 0.85;
+  }
+}
+
+/* On a phone the buttons would cover the title: keep only a small Notes
+   button in the corner. */
+@media (max-width: 600px) {
+  .reveal > .notes-page {
+    display: none;
+  }
+
+  .reveal > .notes-toggle {
+    top: 3px;
+    right: 3px;
+    padding: 3px 7px 4px;
+    font-size: 10px;
+    opacity: 0.7;
+  }
+}
+
+/* ---------- print (?print-pdf, and &notes=1 for a notes page per slide) ---------- */
+
+html.reveal-print body,
+html.reveal-print .reveal-viewport,
+html.reveal-print .reveal .pdf-page {
+  background: var(--backdrop);
+}
+
+html.reveal-print .reveal > .notes-toggle,
+html.reveal-print .reveal > .notes-page {
+  display: none;
+}
+
+html.reveal-print .reveal .speaker-notes-pdf[data-layout="separate-page"] {
+  box-sizing: border-box;
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  padding: 48px 80px 56px;
+  background: #fff;
+  color: var(--ink-soft);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+html.reveal-print .reveal .speaker-notes-pdf[data-layout="separate-page"]::before {
+  content: "Lecture notes";
+  display: block;
+  margin-bottom: 16px;
+  opacity: 1;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+html.reveal-print .reveal .speaker-notes-pdf p {
+  margin: 0 0 0.75em;
+}
+
+html.reveal-print .reveal .speaker-notes-pdf .wb-copy {
+  position: absolute;
+  right: 40px;
+  bottom: 22px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
